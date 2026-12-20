@@ -1,0 +1,11 @@
+auto_commit: false
+auto_push: false
+auto_pr: false
+pr_mode: draft
+issues: when_required
+merge: approval
+required_checks: []
+repair_attempts: 2
+commit_style: strict
+branch_prefix: codex/
+release: approval

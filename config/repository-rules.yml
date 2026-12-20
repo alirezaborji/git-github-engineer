@@ -1,0 +1,5 @@
+# Example .git-github-engineer.yml
+auto_push: false
+auto_pr: false
+required_checks: [unit, firmware]
+repair_attempts: 1

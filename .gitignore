@@ -1,0 +1,8 @@
+.obsidian/
+.trash/
+.env
+.venv/
+__pycache__/
+*.pyc
+*.zip
+*.zip.sha256
