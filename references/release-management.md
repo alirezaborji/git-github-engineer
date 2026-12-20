@@ -3,7 +3,7 @@
 ## 📦 Verify a release
 
 ```bash
-gh release view v1.0.0 --json tagName,isDraft,assets
+gh release view v1.0.1 --json tagName,isDraft,assets
 ```
 
 Compare the tag and asset list with the reviewed release manifest.

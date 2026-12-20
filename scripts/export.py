@@ -8,7 +8,7 @@ import sys
 
 root = Path(__file__).resolve().parents[1]
 if len(sys.argv) != 3 or not re.fullmatch(r'v\d+\.\d+\.\d+', sys.argv[1]):
-    sys.exit('Usage: python3 scripts/export.py v1.0.0 OUTPUT_DIRECTORY')
+    sys.exit('Usage: python3 scripts/export.py v1.0.1 OUTPUT_DIRECTORY')
 version = sys.argv[1]
 out = Path(sys.argv[2]).resolve()
 if root in (out, *out.parents):
@@ -18,7 +18,7 @@ archive = out / f'git-github-engineer-{version}.zip'
 checksum = archive.with_suffix('.zip.sha256')
 if checksum.exists() or archive.exists():
     sys.exit('Refusing to replace an existing export')
-files = ['SKILL.md', 'README.md', 'agents', 'config', 'hooks', 'references',
+files = ['SKILL.md', 'README.md', 'LICENSE', 'agents', 'config', 'hooks', 'references',
          'scripts', 'templates', 'tests']
 if Path(subprocess.check_output(['git', 'rev-parse', '--show-toplevel'],
                                 cwd=root, text=True).strip()) != root:

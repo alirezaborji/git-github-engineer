@@ -1,6 +1,6 @@
 # Git & GitHub Engineer
 
-An Agent Skill for inspecting changes, choosing tests, preparing commits and following pull requests through CI. The agent makes the decisions. Local Python helpers check repository state, validate messages and capture test output.
+An [MIT-licensed](LICENSE) Agent Skill for inspecting changes, choosing tests, preparing commits and following pull requests through CI. The agent makes the decisions. Local Python helpers check repository state, validate messages and capture test output.
 
 > [!tip]
 > Open the extracted **git-github-engineer** folder as an Obsidian vault and start here. No community plugins are required. Regular Markdown links also work on GitHub.
@@ -12,8 +12,8 @@ Download both files from [GitHub Releases](https://github.com/alirezaborji/git-g
 1. **Verify and extract** in a fresh directory containing the two downloaded files.
 
    ```bash
-   sha256sum -c git-github-engineer-v1.0.0.zip.sha256
-   unzip -n git-github-engineer-v1.0.0.zip
+   sha256sum -c git-github-engineer-v1.0.1.zip.sha256
+   unzip -n git-github-engineer-v1.0.1.zip
    ```
 
    ✅ Expect an OK result before extraction. A checksum detects damage. Verify the publisher separately.
@@ -43,7 +43,10 @@ For a team installation use `.agents/skills/git-github-engineer` under the repos
 
 ## 🧭 Follow a change
 
-Try “Inspect my changes, run the relevant local checks and propose a commit with its file scope. Keep everything local.”
+For an implementation request such as “Fix duplicate queue entries after a restart,” the agent commits verified changes, pushes the task branch and opens a draft PR or updates the existing PR automatically. It checks the target and outgoing diff before publishing.
+
+> [!warning]
+> **Upgrading from v1.0.0** enables all three automatic steps. Say “local only” to prevent remote writes or set [project overrides](references/operations.md). A request for a message alone stays read-only. Merge and release still require approval by default.
 
 ```mermaid
 flowchart TD
@@ -54,10 +57,10 @@ flowchart TD
     D --> E{Checks passed?}
     E -->|No| F[Diagnose within retry limit]
     F --> G[Report or retest]
-    E -->|Yes| H[Propose message and paths]
-    H --> I{Publication authorized?}
+    E -->|Yes| H[Check message and commit if enabled]
+    H --> I{Feature push allowed?}
     I -->|No| J[Stop at requested checkpoint]
-    I -->|Yes| K[Verify destination and publish]
+    I -->|Yes| K[Push feature branch and manage PR if enabled]
     K --> L[Check CI and reviews at the current SHA]
 ```
 
@@ -96,8 +99,8 @@ Share the release ZIP and its checksum together. The installed folder also works
 ```bash
 git clone https://github.com/alirezaborji/git-github-engineer.git
 cd git-github-engineer
-python3 scripts/export.py v1.0.0 ../exports
-(cd ../exports && sha256sum -c git-github-engineer-v1.0.0.zip.sha256)
+python3 scripts/export.py v1.0.1 ../exports
+(cd ../exports && sha256sum -c git-github-engineer-v1.0.1.zip.sha256)
 ```
 
 The exporter reads the local tag. It excludes Git history, uncommitted changes and vault settings. Review every tracked file under the exported directories before creating a new tag. Never put personal configuration or tokens there.
@@ -108,7 +111,7 @@ The exporter reads the local tag. It excludes Git history, uncommitted changes a
 
 **Q2.** What happens to an untracked file during export?
 
-**Q3.** Does enabling a policy flag authorize a push?
+**Q3.** How do I keep a task local?
 
 > [!answer]- 📋 Answers
 >
@@ -116,7 +119,7 @@ The exporter reads the local tag. It excludes Git history, uncommitted changes a
 >
 > **A2.** The exporter reads committed files from a tag, so the file stays local.
 >
-> **A3.** No. The task must explicitly authorize publication to the verified destination.
+> **A3.** Say “local only” or disable auto_push and auto_pr for the project.
 
 ## 🔨 Hands-on practice
 

@@ -2,7 +2,7 @@
 
 ## ✍️ Describe the change
 
-Inspect the full diff, local contribution rules, configured template, signing, hooks and recent history. Present the proposed message with its file scope. Split independent purposes. Always require explicit authority for staging, committing, history edits and publication. A request for a message alone ends with the proposal.
+Inspect the full diff, local contribution rules, configured template, signing, hooks and recent history. Split independent purposes. For a message-only request, present the proposed message and file scope and stop. For implementation tasks, commit verified changes automatically when auto_commit is enabled. Never rewrite history without explicit permission.
 
 Use only `type(scope): imperative description` or omit the scope for a repository-wide change. Use lowercase, a short module name and fewer than 72 characters. Prefer one concrete verb. Describe only evidence in the diff. Reject vague catch-ups and unsupported claims about fixes, compatibility or checks.
 

@@ -18,7 +18,7 @@ Use [the example](../config/repository-rules.yml) as a starting point for a trus
 
 | Key | Meaning |
 |---|---|
-| auto_commit, auto_push, auto_pr | Disabled by default. Explicit task authorization is always required for writes. |
+| auto_commit, auto_push, auto_pr | Enabled by default for implementation tasks. Each controls a separate step. User limits and host permissions take priority. |
 | pr_mode | draft or ready, subject to actual readiness |
 | issues | never or when_required |
 | merge | never, approval or preauthorized. Verify a committed and trusted branch-specific policy independently. |
@@ -27,6 +27,16 @@ Use [the example](../config/repository-rules.yml) as a starting point for a trus
 | repair_attempts | Zero through five total repair cycles |
 | commit_style | strict only. Legacy conventional and repository values resolve to strict. |
 | branch_prefix | Fallback prefix when creating an authorized task branch |
+
+For a project that should keep commits local, use this root override.
+
+```yaml
+auto_commit: true
+auto_push: false
+auto_pr: false
+```
+
+A one-off “local only” request has the same publication boundary. A request for a proposed message alone never stages files.
 
 ## 🧪 Run a reviewed check
 

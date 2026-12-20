@@ -1,6 +1,6 @@
-auto_commit: false
-auto_push: false
-auto_pr: false
+auto_commit: true
+auto_push: true
+auto_pr: true
 pr_mode: draft
 issues: when_required
 merge: approval

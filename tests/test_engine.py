@@ -57,6 +57,17 @@ class Tests(unittest.TestCase):
         (self.repo/'.git/rebase-merge').mkdir()
         self.assertIn('progress',self.run_e('preflight',code=1))
 
+    def test_automation(self):
+        defaults = json.loads(self.run_e('policy'))
+        for key in ('auto_commit', 'auto_push', 'auto_pr'):
+            self.assertIs(defaults[key], True)
+        self.assertEqual(defaults['pr_mode'], 'draft')
+        for key in ('release', 'merge'):
+            self.assertEqual(defaults[key], 'approval')
+        (self.repo/'.git-github-engineer.yml').write_text('auto_push: false\nauto_pr: false\n')
+        local = json.loads(self.run_e('policy'))
+        self.assertEqual(local, dict(defaults, auto_push=False, auto_pr=False))
+
     def test_policy(self):
         self.assertEqual(json.loads(self.run_e("policy"))["commit_style"], "strict")
         f=self.repo/'.git-github-engineer.yml'
